@@ -29,7 +29,7 @@
   label.chk { display:flex; gap:10px; align-items:flex-start; padding:7px 0; font-size:14.5px; }
   label.chk input { margin-top:3px; width:18px; height:18px; accent-color:var(--rojo); flex:none; }
   .lbl { display:block; font-size:13.5px; color:var(--gris); margin:12px 0 5px; }
-  textarea, select, input[type=text] { width:100%; font:inherit; padding:10px; border:1px solid #cfd4da; border-radius:8px; background:#fff; }
+  textarea, select, input[type=text], input[type=date] { width:100%; font:inherit; padding:10px; border:1px solid #cfd4da; border-radius:8px; background:#fff; }
   textarea { min-height:84px; resize:vertical; }
   .seg { display:flex; gap:8px; }
   .seg label { flex:1; border:1px solid #cfd4da; border-radius:8px; padding:9px 6px; text-align:center; font-size:14px; cursor:pointer; }
@@ -47,15 +47,15 @@
   .contacto .ic2 { width:30px; text-align:center; font-size:18px; }
   .contacto span small { display:block; color:var(--gris); font-size:12.5px; }
   footer { text-align:center; color:var(--gris); font-size:12px; padding:0 18px 24px; }
-.cal{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}.cal div{text-align:center;font-size:12px;color:var(--gris)}.cal button{border:1.5px solid var(--borde);background:#fff;padding:9px 0;text-align:center;font-weight:600}.cal button:disabled{background:#f1f2f4;color:#b3b8bd;font-weight:400;cursor:default}.cal button.sel{background:var(--rojo);border-color:var(--rojo);color:#fff}.mes{font-weight:600;margin:12px 0 6px}.mes::first-letter{text-transform:uppercase}.seg button{flex:1;border:1.5px solid var(--borde);background:#fff;padding:11px 6px}.seg button.sel{border-color:var(--rojo);background:#fff5f5;color:var(--rojo);font-weight:600}.seg button:disabled{color:#b3b8bd;background:#f1f2f4;cursor:default}</style>
-<title>Confirma tu visita · Copec Flux</title>
+.cal{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}.cal div{text-align:center;font-size:12px;color:var(--gris)}.cal button{border:1.5px solid var(--borde);background:#fff;padding:9px 0;text-align:center;font-weight:600}.cal button:disabled{background:#f1f2f4;color:#b3b8bd;font-weight:400;cursor:default}.cal button:not(:disabled){background:#e6f4ea;border-color:#6dbb86;color:#17633a}.ley{font-size:12.5px;color:var(--gris);margin-bottom:10px}.ley i{display:inline-block;width:12px;height:12px;border-radius:3px;background:#e6f4ea;border:1.5px solid #6dbb86;vertical-align:-2px;margin:0 5px 0 0}.ley i.no{background:#f1f2f4;border-color:var(--borde);margin-left:12px}.aviso.ok{background:#e6f4ea;border-color:#a9d8b8;color:#17633a}.aviso.ok button{display:block;width:100%;margin-top:9px;padding:10px;border:0;background:#1f7a3d;color:#fff;font-weight:600}.cal button.sel:not(:disabled){background:var(--rojo);border-color:var(--rojo);color:#fff}.mes{font-weight:600;margin:12px 0 6px}.mes::first-letter{text-transform:uppercase}.seg button{flex:1;border:1.5px solid var(--borde);background:#fff;padding:11px 6px}.seg button.sel{border-color:var(--rojo);background:#fff5f5;color:var(--rojo);font-weight:600}.seg button:disabled{color:#b3b8bd;background:#f1f2f4;cursor:default}</style>
+<title>Visita técnica · Copec Flux</title>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 </head>
 <body>
 <header><img alt="Copec Flux" src="data:image/png;base64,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"></header>
 <main id="app"></main>
-<footer>Este enlace es personal y solo sirve para tu visita. Por favor no lo compartas.<br>© Copec Flux · Postventa Residencial</footer>
+<footer>Este enlace es personal y solo es válido para su visita. Le solicitamos no compartirlo.<br>© Copec Flux · Postventa Residencial</footer>
 
 <script>
 const API = 'https://script.google.com/macros/s/AKfycbyU39_voErLQtUxE7VhMUK5QuUvlXPrRm1aA9Cuype491tUibOuLw0sZuJ96MjlX5UDjA/exec';
@@ -63,7 +63,7 @@ const T = (new URLSearchParams(location.search).get('t') || '').replace(/[^a-f0-
 let D = {}, C = { WSP_NUM: '56994197750', WSP_TXT: '+56 9 9419 7750', CALL_TEL: '6004001032', CALL_TXT: '600 400 1032', AYUDA_URL: 'https://copecflux.cl/contacto/centro-de-ayuda' };
 function pedir(accion, dato) {
   return fetch(API, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ accion: accion, t: T, dato: dato }) })
-    .then(function (r) { return r.json(); }, function () { throw new Error('Sin conexión. Intenta de nuevo o escríbenos por WhatsApp.'); })
+    .then(function (r) { return r.json(); }, function () { throw new Error('Sin conexión. Intente nuevamente o comuníquese por WhatsApp.'); })
     .then(function (r) { if (!r.ok) throw new Error(r.error); return r.dato; });
 }
 /** Mismo uso que google.script.run. */
@@ -78,9 +78,9 @@ const app = document.getElementById('app');
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 
 function contacto() {
-  return '<div class="card contacto"><div class="muted" style="margin-bottom:4px">¿Necesitas hablar con nosotros?</div>' +
-    '<a href="https://wa.me/' + C.WSP_NUM + '" target="_blank" rel="noopener"><span class="ic2">💬</span><span>WhatsApp ' + esc(C.WSP_TXT) + '<small>Escríbenos tu número de caso</small></span></a>' +
-    '<a href="tel:' + C.CALL_TEL + '"><span class="ic2">📞</span><span>Call Center ' + esc(C.CALL_TXT) + '<small>Consultas y solicitudes de tu planta</small></span></a>' +
+  return '<div class="card contacto"><div class="muted" style="margin-bottom:4px">Canales de atención</div>' +
+    '<a href="https://wa.me/' + C.WSP_NUM + '" target="_blank" rel="noopener"><span class="ic2">💬</span><span>WhatsApp ' + esc(C.WSP_TXT) + '<small>Indique su número de caso</small></span></a>' +
+    '<a href="tel:' + C.CALL_TEL + '"><span class="ic2">📞</span><span>Call Center ' + esc(C.CALL_TXT) + '<small>Consultas y solicitudes de su planta</small></span></a>' +
     '<a href="' + C.AYUDA_URL + '" target="_blank" rel="noopener"><span class="ic2">❔</span><span>Centro de ayuda Copec Flux<small>copecflux.cl</small></span></a></div>';
 }
 
@@ -90,26 +90,26 @@ function pantallaMensaje(icono, titulo, texto) {
 
 function render() {
   if (D.estado === 'invalido') {
-    return pantallaMensaje('🔒', 'Enlace no válido', 'No encontramos una visita asociada a este enlace. Revisa que lo hayas copiado completo o contáctanos.');
+    return pantallaMensaje('🔒', 'Enlace no válido', 'No encontramos una visita asociada a este enlace. Verifique que lo haya copiado completo o comuníquese con nosotros.');
   }
   if (D.estado === 'anulada') {
-    return pantallaMensaje('📅', D.detalle === 'reprogramada' ? 'Tu visita fue reprogramada' : 'Esta visita fue anulada',
-      (D.detalle === 'reprogramada' ? 'Te enviaremos un nuevo enlace con la nueva fecha.' : 'Si crees que es un error, contáctanos.') +
+    return pantallaMensaje('📅', D.detalle === 'reprogramada' ? 'Su visita fue reprogramada' : 'Esta visita fue anulada',
+      (D.detalle === 'reprogramada' ? 'Le enviaremos un nuevo enlace con la nueva fecha.' : 'Si considera que se trata de un error, comuníquese con nosotros.') +
       ' Caso ' + esc(D.caso) + '.');
   }
   if (D.estado === 'vencida') {
-    return pantallaMensaje('🗓️', 'Esta visita ya pasó', 'El enlace ya no recibe respuestas. Si necesitas algo sobre el caso ' + esc(D.caso) + ', escríbenos.');
+    return pantallaMensaje('🗓️', 'Esta visita ya pasó', 'El enlace ya no recibe respuestas. Para consultas sobre el caso ' + esc(D.caso) + ', comuníquese con nosotros.');
   }
 
   const previa = D.respuestaPrevia ?
-    '<div class="aviso">Ya registramos tu respuesta: <b>' + esc(D.respuestaPrevia.estado) + '</b> (' + esc(D.respuestaPrevia.fecha) + '). Puedes actualizarla si algo cambió.</div>' : '';
+    '<div class="aviso">Su respuesta ya fue registrada: <b>' + esc(D.respuestaPrevia.estado) + '</b> (' + esc(D.respuestaPrevia.fecha) + '). Puede actualizarla si lo necesita.</div>' : '';
 
   if (D.elegir) return elegir(previa);
 
   app.innerHTML =
     '<div class="card">' +
-      '<div class="muted">Hola ' + esc(D.nombre) + ' 👋</div>' +
-      '<h1>' + (D.porValidar ? 'Fecha solicitada' : 'Tu visita técnica') + '</h1>' +
+      '<div class="muted">Estimado(a) ' + esc(D.nombre) + ':</div>' +
+      '<h1>' + (D.porValidar ? 'Fecha solicitada' : 'Su visita técnica') + '</h1>' +
       '<div class="det">' +
         '<div>Fecha</div><div><b>' + esc(D.fechaLarga) + '</b></div>' +
         '<div>Horario</div><div><b>' + esc(D.bloque) + '</b></div>' +
@@ -118,17 +118,17 @@ function render() {
         '<div>Caso</div><div>' + esc(D.caso) + '</div>' +
       '</div>' +
       '<div class="muted" style="margin-top:10px">El horario es una ventana de llegada: el equipo técnico llega dentro de ese rango.</div>' +
-      (D.porValidar ? '<div class="aviso">Recibimos tu elección. Te avisaremos cuando la visita quede confirmada.</div>' : previa) +
+      (D.porValidar ? '<div class="aviso">Recibimos su solicitud. Le avisaremos cuando la visita quede confirmada.</div>' : previa) +
     '</div>' +
 
     '<div class="card"><div class="acciones">' +
       (D.porValidar ? '' : '<button class="btn" data-p="p1"><span class="ic c1">✅</span><span><b>Confirmo la visita</b><small>Estaré disponible en esa fecha y horario</small></span></button>') +
-      '<button class="btn" data-p="p2"><span class="ic c2">📅</span><span><b>Necesito cambiar la fecha</b><small>Cuéntanos qué días te acomodan</small></span></button>' +
-      '<button class="btn" data-p="p3"><span class="ic c3">💬</span><span><b>Quiero avisar algo</b><small>Acceso, el problema cambió, ya se solucionó u otro</small></span></button>' +
+      '<button class="btn" data-p="p2"><span class="ic c2">📅</span><span><b>Necesito cambiar la fecha</b><small>Indique la fecha que prefiere</small></span></button>' +
+      '<button class="btn" data-p="p3"><span class="ic c3">💬</span><span><b>Deseo informar algo</b><small>Acceso, el problema cambió, ya se solucionó u otro</small></span></button>' +
     '</div>' +
 
     '<div class="panel" id="p1">' +
-      '<div class="lbl">Para que la visita resulte, confirma lo siguiente:</div>' +
+      '<div class="lbl">Para realizar la visita, confirme lo siguiente:</div>' +
       '<label class="chk"><input type="checkbox" name="ck" value="Adulto en el domicilio" data-req="1"> Habrá un adulto (mayor de 18 años) en el domicilio durante la visita</label>' +
       '<label class="chk"><input type="checkbox" name="ck" value="Acceso a techo, tablero e inversor"> Habrá acceso libre al techo o paneles, al tablero eléctrico y al inversor o cargador</label>' +
       '<label class="chk"><input type="checkbox" name="ck" value="Mascotas aseguradas"> Las mascotas estarán aseguradas (si aplica)</label>' +
@@ -139,15 +139,10 @@ function render() {
     '</div>' +
 
     '<div class="panel" id="p2">' +
-      '<span class="lbl">¿Qué horario prefieres?</span>' +
-      '<div class="seg"><label><input type="radio" name="jor" value="Mañana"><span>Mañana</span></label>' +
-      '<label><input type="radio" name="jor" value="Tarde"><span>Tarde</span></label>' +
-      '<label><input type="radio" name="jor" value="Indiferente" checked><span>Indiferente</span></label></div>' +
-      '<span class="lbl">¿Qué días te acomodan?</span>' +
-      '<input type="text" id="dias" maxlength="200" placeholder="Ej.: martes o jueves de la próxima semana">' +
+      ventanas() + fechas() +
       '<span class="lbl">Motivo (opcional)</span>' +
       '<textarea id="c2" maxlength="1000"></textarea>' +
-      '<div class="aviso">Planificación revisará la disponibilidad y te contactará para confirmar la nueva fecha.</div>' +
+      '<div class="aviso">Planificación revisará la disponibilidad y se comunicará con usted para confirmar la nueva fecha.</div>' +
       '<button class="enviar" id="s2">Solicitar cambio</button><div class="err" id="e2"></div>' +
     '</div>' +
 
@@ -155,9 +150,9 @@ function render() {
       '<span class="lbl">Tema</span>' +
       '<select id="cat"><option>Indicaciones de acceso</option><option>El problema cambió o empeoró</option>' +
       '<option>El problema ya se solucionó</option><option>Consulta sobre la visita</option><option>Otro</option></select>' +
-      '<span class="lbl">Tu mensaje</span>' +
-      '<textarea id="c3" maxlength="1000" placeholder="Escribe aquí lo que necesitas avisarnos"></textarea>' +
-      '<div class="aviso">Si tu mensaje es urgente, escríbenos también por WhatsApp.</div>' +
+      '<span class="lbl">Mensaje</span>' +
+      '<textarea id="c3" maxlength="1000" placeholder="Escriba aquí su mensaje"></textarea>' +
+      '<div class="aviso">Si su mensaje es urgente, comuníquese también por WhatsApp.</div>' +
       '<button class="enviar" id="s3">Enviar mensaje</button><div class="err" id="e3"></div>' +
     '</div></div>' +
     contacto();
@@ -177,27 +172,25 @@ function render() {
     enviar('s1', 'e1', { tipo: 'CONFIRMA', checklist: ck, comentario: val('c1') });
   };
   document.getElementById('s2').onclick = function () {
-    const dias = val('dias');
-    if (!dias) return error('e2', 'Indícanos al menos qué días te acomodan.');
-    const jor = document.querySelector('input[name=jor]:checked').value;
-    enviar('s2', 'e2', { tipo: 'CAMBIO', preferencia: jor + ' · ' + dias, comentario: val('c2') });
+    const p = pedido('e2');
+    if (p) enviar('s2', 'e2', { tipo: 'CAMBIO', preferencia: p, comentario: val('c2') });
   };
   document.getElementById('s3').onclick = function () {
     const msg = val('c3');
-    if (msg.length < 3) return error('e3', 'Escribe tu mensaje.');
+    if (msg.length < 3) return error('e3', 'Escriba su mensaje.');
     enviar('s3', 'e3', { tipo: 'COMENTARIO', categoria: document.getElementById('cat').value, comentario: msg });
   };
 }
 
 function elegir(previa) {
   let sel = '';
-  app.innerHTML = '<div class="card"><div class="muted">Hola ' + esc(D.nombre) + ' 👋</div><h1>Agenda tu visita técnica</h1><div class="det">' +
+  app.innerHTML = '<div class="card"><div class="muted">Estimado(a) ' + esc(D.nombre) + ':</div><h1>Agende su visita técnica</h1><div class="det">' +
     (D.tipo ? '<div>Trabajo</div><div>' + esc(D.tipo) + '</div>' : '') +
     '<div>Dirección</div><div>' + esc([D.direccion, D.comuna].filter(Boolean).join(', ')) + '</div><div>Caso</div><div>' + esc(D.caso) + '</div></div>' + previa + '</div>' +
-    '<div class="card"><div class="lbl" style="margin-top:0">Elige la fecha que más te acomode:</div><div class="acciones">' +
+    '<div class="card">' + (D.calendario ? '<b>Seleccione un día disponible</b><div class="muted">Presione uno de los días en verde y luego elija la jornada.</div>' : '<b>Seleccione la fecha que más le acomode</b>') + '<div class="acciones">' +
     (D.calendario ? '<div id="cal" class="muted">Buscando fechas disponibles…</div>' : '') + D.opciones.map(function (o) { return '<button class="btn" data-o="' + esc(o.v) + '"><span class="ic c1">📅</span><span><b>' + esc(o.fecha) + '</b><small>' + esc(o.bloque) + '</small></span></button>'; }).join('') +
-    '<button class="btn" data-o="NO"><span class="ic c3">💬</span><span><b>Ninguna me acomoda</b><small>' + (D.soloManana ? 'Dinos qué otro día prefieres' : 'Tenemos ventanas en 2 horarios: mañana y tarde') + '</small></span></button></div>' +
-    '<div id="pn" style="display:none">' + ventanas() + '</div><div id="pe" style="display:none"><label class="chk" style="margin-top:12px"><input type="checkbox" id="ad"> Habrá un adulto (mayor de 18 años) en el domicilio durante la visita</label></div>' +
+    '<button class="btn" data-o="NO"><span class="ic c3">💬</span><span><b>Ninguna fecha me acomoda</b><small>' + (D.soloManana ? 'Solicite otra fecha' : 'Solicite otra fecha, en la mañana o en la tarde') + '</small></span></button></div>' +
+    '<div id="pn" style="display:none">' + ventanas() + fechas() + '</div><div id="pe" style="display:none"><label class="chk" style="margin-top:12px"><input type="checkbox" id="ad"> Habrá un adulto (mayor de 18 años) en el domicilio durante la visita</label></div>' +
     '<span class="lbl" id="le">Indicaciones para el equipo (opcional)</span><textarea id="ce" maxlength="1000"></textarea>' +
     '<button class="enviar" id="se">Enviar</button><div class="err" id="ee"></div></div>' + contacto();
   document.querySelectorAll('[data-o]').forEach(function (b) {
@@ -207,19 +200,20 @@ function elegir(previa) {
       document.querySelectorAll('[data-o]').forEach(function (x) { x.classList.toggle('sel', x === b); });
       document.getElementById('pe').style.display = sel === 'NO' ? 'none' : 'block';
       document.getElementById('pn').style.display = sel === 'NO' ? 'block' : 'none';
-      document.getElementById('le').textContent = sel === 'NO' ? '¿Qué días te acomodan?' : 'Indicaciones para el equipo (opcional)';
+      document.getElementById('le').textContent = sel === 'NO' ? 'Comentario (opcional)' : 'Indicaciones para el equipo (opcional)';
     };
   });
-  if (D.calendario) servidor().withSuccessHandler(function (dias) { calendario(dias, function (v) {
+  if (D.calendario) servidor().withSuccessHandler(function (dias) { dias.forEach(function (d) { CUPO[d.iso] = d; }); calendario(dias, function (v) {
     sel = v; document.querySelectorAll('[data-o]').forEach(function (x) { x.classList.remove('sel'); });
     document.getElementById('pe').style.display = 'block'; document.getElementById('pn').style.display = 'none'; document.getElementById('le').textContent = 'Indicaciones para el equipo (opcional)';
   }); }).withFailureHandler(function () {
-    document.getElementById('cal').textContent = 'No pudimos cargar el calendario. Marca "Ninguna me acomoda" y cuéntanos qué días prefieres.';
+    document.getElementById('cal').textContent = 'No pudimos cargar el calendario. Marque "Ninguna fecha me acomoda" e indique la fecha que prefiere.';
   }).ccCalendario(D.token);
+  document.getElementById('f1').onchange = revisar;
   document.getElementById('se').onclick = function () {
     const c = val('ce');
-    if (!sel) return error('ee', D.calendario ? 'Elige un día y una jornada.' : 'Elige una de las opciones.');
-    if (sel === 'NO') return c ? enviar('se', 'ee', { tipo: 'CAMBIO', preferencia: (D.soloManana ? 'Mañana' : document.querySelector('input[name=ven]:checked').value) + ' · ' + c.slice(0, 280) }) : error('ee', 'Indícanos qué días te acomodan.');
+    if (!sel) return error('ee', D.calendario ? 'Seleccione un día y una jornada.' : 'Seleccione una de las opciones.');
+    if (sel === 'NO') { const p = pedido('ee'); return p && enviar('se', 'ee', { tipo: 'CAMBIO', preferencia: p, comentario: c }); }
     if (!document.getElementById('ad').checked) return error('ee', 'Necesitamos que un adulto reciba al equipo técnico.');
     enviar('se', 'ee', { tipo: 'ELIGE', opcion: sel, checklist: ['Adulto en el domicilio'], comentario: c });
   };
@@ -229,13 +223,40 @@ function elegir(previa) {
 function ventanas() {
   if (D.soloManana) return '<div class="aviso">Este trabajo se realiza solo en la mañana, entre 08:30 y 13:00.</div>';
   const o = function (v, h, x) { return '<label><input type="radio" name="ven" value="' + v + '"' + (x || '') + '><span>' + v + '<br><small>' + h + '</small></span></label>'; };
-  return '<div class="lbl">Tenemos ventanas disponibles en 2 horarios. ¿Cuál prefieres?</div><div class="seg">' + o('Mañana', '08:30 a 13:00') + o('Tarde', '14:00 a 18:00') + o('Cualquiera', 'Me da lo mismo', ' checked') + '</div>';
+  return '<div class="lbl">Disponemos de 2 horarios. ¿Cuál prefiere?</div><div class="seg">' + o('Mañana', '08:30 a 13:00') + o('Tarde', '14:00 a 18:00') + o('Cualquiera', 'Mañana o tarde', ' checked') + '</div>';
+}
+
+const CUPO = {};
+function isoEn(n) { const x = new Date(); x.setDate(x.getDate() + n); return x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2); }
+function larga(iso) { return new Date(iso + 'T12:00:00Z').toLocaleDateString('es-CL', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).replace(',', ''); }
+function fechas() {
+  const i = function (id) { return '<input type="date" id="' + id + '" min="' + isoEn(1) + '" max="' + isoEn(90) + '">'; };
+  return '<span class="lbl">Fecha que prefiere</span>' + i('f1') + '<div id="fa"></div><span class="lbl">Fecha alternativa (opcional)</span>' + i('f2');
+}
+/** Texto de la fecha pedida, o null si falta o está fuera de rango (hay teléfonos que no respetan min y max). */
+function pedido(err) {
+  const a = val('f1'), b = val('f2');
+  if (!a) return error(err, 'Indique la fecha que prefiere.'), null;
+  if ([a, b].some(function (f) { return f && (f < isoEn(1) || f > isoEn(90)); })) return error(err, 'Indique una fecha dentro de los próximos 90 días.'), null;
+  return (D.soloManana ? 'Mañana' : document.querySelector('input[name=ven]:checked').value) + ' · ' + larga(a) + (b ? ' · alternativa: ' + larga(b) : '');
+}
+/** Si la fecha pedida tiene cupo, ofrece agendarla de inmediato. */
+function revisar() {
+  const iso = val('f1'), d = CUPO[iso], caja = document.getElementById('fa'); caja.innerHTML = ''; error('ee', '');
+  if (!iso || iso < isoEn(1) || iso > isoEn(90)) return;
+  if (!d || !(d.AM || d.PM)) { caja.innerHTML = '<div class="aviso">Esa fecha no tiene cupo en línea. Puede enviar su solicitud y Planificación la evaluará.</div>'; return; }
+  caja.innerHTML = '<div class="aviso ok">El <b>' + larga(iso) + '</b> tiene cupo ' + (d.AM && d.PM ? 'en la mañana y en la tarde' : d.AM ? 'en la mañana' : 'en la tarde') + '.<button id="usar">Agendar este día</button></div>';
+  document.getElementById('usar').onclick = function () {
+    const v = (document.querySelector('input[name=ven]:checked') || {}).value, b = document.querySelector('[data-d="' + iso + '"]'); b.click();
+    const j = document.querySelector('[data-j="' + (v === 'Mañana' ? 'AM' : v === 'Tarde' ? 'PM' : d.AM && d.PM ? '' : d.AM ? 'AM' : 'PM') + '"]:not(:disabled)'); if (j) j.click();
+    document.getElementById('cal').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 }
 
 /** Calendario de lunes a viernes; al tocar un día se elige mañana o tarde. */
 function calendario(dias, listo) {
   const caja = document.getElementById('cal'), por = {}; dias.forEach(function (d) { por[d.iso] = d; });
-  if (!dias.some(function (d) { return d.AM || d.PM; })) { caja.textContent = 'No quedan cupos en las próximas semanas. Marca "Ninguna me acomoda" y te contactaremos.'; return; }
+  if (!dias.some(function (d) { return d.AM || d.PM; })) { caja.textContent = 'No quedan cupos en las próximas semanas. Marque "Ninguna fecha me acomoda" y nos comunicaremos con usted.'; return; }
   const f = function (iso, o) { return new Date(iso + 'T12:00:00Z').toLocaleDateString('es-CL', Object.assign({ timeZone: 'UTC' }, o)); };
   const cab = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie'].map(function (x) { return '<div>' + x + '</div>'; }).join('');
   let h = '', mes = '', t = new Date(dias[0].iso + 'T12:00:00Z'), fin = new Date(dias[dias.length - 1].iso + 'T12:00:00Z');
@@ -244,10 +265,10 @@ function calendario(dias, listo) {
     if (m !== mes) { h += (mes ? '</div>' : '') + '<div class="mes">' + f(iso, { month: 'long', year: 'numeric' }) + '</div><div class="cal">' + cab; for (let i = 1; i < w; i++) h += '<div></div>'; mes = m; }
     const d = por[iso]; h += '<button data-d="' + iso + '"' + (d && (d.AM || d.PM) ? '' : ' disabled') + '>' + t.getUTCDate() + '</button>';
   }
-  caja.className = ''; caja.innerHTML = h + '</div><div id="jo"></div>';
+  caja.className = ''; caja.innerHTML = h + '</div><div class="ley"><i></i>Disponible <i class="no"></i>Sin cupo</div><div id="jo"></div>';
   caja.querySelectorAll('[data-d]').forEach(function (b) { b.onclick = function () {
     const d = por[b.dataset.d]; caja.querySelectorAll('[data-d]').forEach(function (x) { x.classList.toggle('sel', x === b); }); listo('');
-    document.getElementById('jo').innerHTML = '<div class="lbl"><b>' + f(d.iso, { weekday: 'long', day: 'numeric', month: 'long' }) + '</b>: ¿en qué jornada?</div><div class="seg"><button data-j="AM"' + (d.AM ? '' : ' disabled') + '>Mañana<br><small>08:30 a 13:00</small></button><button data-j="PM"' + (d.PM ? '' : ' disabled') + '>Tarde<br><small>14:00 a 18:00</small></button></div>';
+    document.getElementById('jo').innerHTML = '<div class="lbl"><b>' + f(d.iso, { weekday: 'long', day: 'numeric', month: 'long' }) + '</b>: seleccione la jornada</div><div class="seg"><button data-j="AM"' + (d.AM ? '' : ' disabled') + '>Mañana<br><small>08:30 a 13:00</small></button><button data-j="PM"' + (d.PM ? '' : ' disabled') + '>Tarde<br><small>14:00 a 18:00</small></button></div>';
     document.querySelectorAll('[data-j]').forEach(function (j) { j.onclick = function () { document.querySelectorAll('[data-j]').forEach(function (x) { x.classList.toggle('sel', x === j); }); listo(d.iso + '|' + j.dataset.j); }; });
   }; });
 }
@@ -262,17 +283,17 @@ function enviar(btnId, errId, payload) {
     .withSuccessHandler(function (r) { exito(payload.tipo, r); })
     .withFailureHandler(function (e) {
       b.disabled = false; b.textContent = 'Reintentar';
-      error(errId, (e && e.message) ? e.message : 'No pudimos enviar tu respuesta. Intenta de nuevo o escríbenos por WhatsApp.');
+      error(errId, (e && e.message) ? e.message : 'No fue posible enviar su respuesta. Intente nuevamente o comuníquese por WhatsApp.');
     })
     .ccResponder(D.token, payload);
 }
 
 function exito(tipo) {
   const t = {
-    CONFIRMA: ['✅', '¡Visita confirmada!', 'Te esperamos el <b>' + esc(D.fechaLarga) + '</b>, ' + esc(D.bloque) + '.'],
-    ELIGE: ['📅', 'Recibimos tu elección', 'Te avisaremos cuando la visita quede confirmada.'],
-    CAMBIO: ['📅', 'Recibimos tu solicitud', 'Planificación revisará la disponibilidad y te contactará para acordar la nueva fecha.'],
-    COMENTARIO: ['💬', 'Mensaje recibido', 'Nuestro equipo lo revisará y te contactará si es necesario.']
+    CONFIRMA: ['✅', 'Visita confirmada', 'Su visita se realizará el <b>' + esc(D.fechaLarga) + '</b>, ' + esc(D.bloque) + '.'],
+    ELIGE: ['📅', 'Recibimos su solicitud', 'Le avisaremos cuando la visita quede confirmada.'],
+    CAMBIO: ['📅', 'Recibimos su solicitud', 'Planificación revisará la disponibilidad y se comunicará con usted para acordar la fecha.'],
+    COMENTARIO: ['💬', 'Mensaje recibido', 'Nuestro equipo lo revisará y se comunicará con usted si es necesario.']
   }[tipo];
   app.innerHTML = '<div class="card exito"><div class="big">' + t[0] + '</div><h1>' + t[1] + '</h1><p class="muted">' + t[2] +
     '</p><p class="muted">Caso ' + esc(D.caso) + '</p>' + (D.elegir ? '' : '<p><a href="#" id="volver" style="color:var(--azul)">Volver a mi visita</a></p>') + '</div>' + contacto();
@@ -284,9 +305,9 @@ function exito(tipo) {
   window.scrollTo(0, 0);
 }
 
-app.innerHTML = '<div class="card muted">Cargando tu visita…</div>';
+app.innerHTML = '<div class="card muted">Cargando su visita…</div>';
 pedir('ver').then(function (d) { D = d; C = d.contacto; render(); if (D.estado === 'ok') servidor().ccAbierto(D.token); },
-  function () { pantallaMensaje('📶', 'No pudimos cargar tu visita', 'Recarga la página o contáctanos.'); });
+  function () { pantallaMensaje('📶', 'No fue posible cargar su visita', 'Recargue la página o comuníquese con nosotros.'); });
 </script>
 </body>
 </html>
