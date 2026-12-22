@@ -90,7 +90,7 @@ function pantallaMensaje(icono, titulo, texto) {
 
 function render() {
   if (D.estado === 'invalido') {
-    return pantallaMensaje('🔒', 'Enlace no válido', 'No encontramos una visita asociada a este enlace. Verifique que lo haya copiado completo o comuníquese con nosotros.');
+    return pantallaMensaje('🔒', 'Enlace no válido', 'No encontramos una visita asociada a este enlace, o fue reemplazado por uno nuevo. Verifique que lo haya copiado completo o comuníquese con nosotros.');
   }
   if (D.estado === 'anulada') {
     return pantallaMensaje('📅', D.detalle === 'reprogramada' ? 'Su visita fue reprogramada' : 'Esta visita fue anulada',
@@ -100,6 +100,8 @@ function render() {
   if (D.estado === 'vencida') {
     return pantallaMensaje('🗓️', 'Esta visita ya pasó', 'El enlace ya no recibe respuestas. Para consultas sobre el caso ' + esc(D.caso) + ', comuníquese con nosotros.');
   }
+
+  if (D.cerrada) return cerrada();
 
   const previa = D.respuestaPrevia ?
     '<div class="aviso">Su respuesta ya fue registrada: <b>' + esc(D.respuestaPrevia.estado) + '</b> (' + esc(D.respuestaPrevia.fecha) + '). Puede actualizarla si lo necesita.</div>' : '';
@@ -123,9 +125,9 @@ function render() {
 
     '<div class="card"><div class="acciones">' +
       (D.porValidar ? '' : '<button class="btn" data-p="p1"><span class="ic c1">✅</span><span><b>Confirmo la visita</b><small>Estaré disponible en esa fecha y horario</small></span></button>') +
-      '<button class="btn" data-p="p2"><span class="ic c2">📅</span><span><b>Necesito cambiar la fecha</b><small>Indique la fecha que prefiere</small></span></button>' +
+      (D.cambio && !D.cambio.puede ? '' : '<button class="btn" data-p="p2"><span class="ic c2">📅</span><span><b>Necesito cambiar la fecha</b><small>Hasta 48 horas antes de la visita. ' + (D.cambio ? quedan() : '') + '</small></span></button>') +
       '<button class="btn" data-p="p3"><span class="ic c3">💬</span><span><b>Deseo informar algo</b><small>Acceso, el problema cambió, ya se solucionó u otro</small></span></button>' +
-    '</div>' +
+    '</div>' + (D.cambio && !D.cambio.puede ? '<div class="aviso">' + esc(D.cambio.motivo) + ' Si tiene un inconveniente, comuníquese por WhatsApp o Call Center.</div>' : '') +
 
     '<div class="panel" id="p1">' +
       '<div class="lbl">Para realizar la visita, confirme lo siguiente:</div>' +
@@ -159,6 +161,7 @@ function render() {
 
   document.querySelectorAll('.btn').forEach(function (b) {
     b.onclick = function () {
+      if (b.dataset.p === 'p2' && D.calendario) return cambiar();
       document.querySelectorAll('.btn').forEach(function (x) { x.classList.toggle('sel', x === b); });
       document.querySelectorAll('.panel').forEach(function (p) { p.classList.toggle('on', p.id === b.dataset.p); });
       document.getElementById(b.dataset.p).scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -182,11 +185,32 @@ function render() {
   };
 }
 
+/** El link ya se usó: solo muestra lo registrado. */
+function cerrada() {
+  const e = D.respuestaPrevia.estado, cambio = e === 'Pide cambio de fecha', ok = e === 'Confirmada por cliente';
+  app.innerHTML = '<div class="card"><div class="muted">Estimado(a) ' + esc(D.nombre) + ':</div><h1>' + (ok ? 'Su visita está confirmada' : cambio ? 'Recibimos su solicitud de fecha' : 'Fecha solicitada') + '</h1><div class="det">' +
+    (cambio ? '' : '<div>Fecha</div><div><b>' + esc(D.fechaLarga) + '</b></div><div>Horario</div><div><b>' + esc(D.bloque) + '</b></div>') +
+    (D.tipo ? '<div>Trabajo</div><div>' + esc(D.tipo) + '</div>' : '') + '<div>Dirección</div><div>' + esc([D.direccion, D.comuna].filter(Boolean).join(', ')) + '</div><div>Caso</div><div>' + esc(D.caso) + '</div></div>' +
+    '<div class="aviso' + (ok ? ' ok' : '') + '">' + (ok ? 'Le esperamos en la fecha y horario indicados.' : cambio ? 'Planificación revisará la disponibilidad y se comunicará con usted.' : 'Le avisaremos cuando la visita quede confirmada.') + '</div>' +
+    '<div class="muted" style="margin-top:10px">Respuesta registrada el ' + esc(D.respuestaPrevia.fecha) + '. ' + (D.cambio && D.cambio.puede ? '' : 'Este enlace ya fue utilizado; si necesita modificar su respuesta, comuníquese con nosotros indicando su número de caso.') + '</div></div>' + tarjetaCambio() + contacto();
+  const b = document.getElementById('cambiar'); if (b) b.onclick = cambiar;
+}
+
+/** Cambio de fecha: hasta 48 horas antes y con un máximo por caso. Si no se puede, explica por qué. */
+function tarjetaCambio() {
+  const c = D.cambio; if (!c) return '';
+  if (!c.puede) return '<div class="card"><div class="aviso" style="margin-top:0">' + esc(c.motivo) + ' Si tiene un inconveniente, comuníquese por WhatsApp o Call Center.</div></div>';
+  return '<div class="card"><button class="btn" id="cambiar"><span class="ic c2">📅</span><span><b>Cambiar la fecha</b><small>Hasta 48 horas antes de la visita. ' + quedan() + '</small></span></button></div>';
+}
+function quedan() { return D.cambio.quedan === 1 ? 'Le queda 1 cambio.' : 'Le quedan ' + D.cambio.quedan + ' cambios.'; }
+function cambiar() { elegir(''); window.scrollTo(0, 0); }
+
 function elegir(previa) {
   let sel = '';
-  app.innerHTML = '<div class="card"><div class="muted">Estimado(a) ' + esc(D.nombre) + ':</div><h1>Agende su visita técnica</h1><div class="det">' +
+  app.innerHTML = '<div class="card"><div class="muted">Estimado(a) ' + esc(D.nombre) + ':</div><h1>' + (D.cambio ? 'Cambie la fecha de su visita' : 'Agende su visita técnica') + '</h1><div class="det">' +
+    (D.cambio ? '<div>Fecha actual</div><div><b>' + esc(D.fechaLarga) + '</b>, ' + esc(D.bloque) + '</div>' : '') +
     (D.tipo ? '<div>Trabajo</div><div>' + esc(D.tipo) + '</div>' : '') +
-    '<div>Dirección</div><div>' + esc([D.direccion, D.comuna].filter(Boolean).join(', ')) + '</div><div>Caso</div><div>' + esc(D.caso) + '</div></div>' + previa + '</div>' +
+    '<div>Dirección</div><div>' + esc([D.direccion, D.comuna].filter(Boolean).join(', ')) + '</div><div>Caso</div><div>' + esc(D.caso) + '</div></div>' + previa + (D.cambio ? '<div class="aviso">' + quedan() + ' Su fecha actual se mantiene hasta que envíe el cambio.</div>' : '') + '</div>' +
     '<div class="card">' + (D.calendario ? '<b>Seleccione un día disponible</b><div class="muted">Presione uno de los días en verde y luego elija la jornada.</div>' : '<b>Seleccione la fecha que más le acomode</b>') + '<div class="acciones">' +
     (D.calendario ? '<div id="cal" class="muted">Buscando fechas disponibles…</div>' : '') + D.opciones.map(function (o) { return '<button class="btn" data-o="' + esc(o.v) + '"><span class="ic c1">📅</span><span><b>' + esc(o.fecha) + '</b><small>' + esc(o.bloque) + '</small></span></button>'; }).join('') +
     '<button class="btn" data-o="NO"><span class="ic c3">💬</span><span><b>Ninguna fecha me acomoda</b><small>' + (D.soloManana ? 'Solicite otra fecha' : 'Solicite otra fecha, en la mañana o en la tarde') + '</small></span></button></div>' +
@@ -303,8 +327,8 @@ function exito(tipo, r) {
     COMENTARIO: ['💬', 'Mensaje recibido', 'Nuestro equipo lo revisará y se comunicará con usted si es necesario.']
   }[tipo];
   app.innerHTML = '<div class="card exito"><div class="big">' + t[0] + '</div><h1>' + t[1] + '</h1><p class="muted">' + t[2] +
-    '</p>' + (r && r.respaldo ? '<p class="muted">Enviamos un respaldo a <b>' + esc(r.respaldo) + '</b>. Si no lo recibe, revise la carpeta de correo no deseado.</p>' : '') + '<p class="muted">Caso ' + esc(D.caso) + '</p>' + (D.elegir ? '' : '<p><a href="#" id="volver" style="color:var(--azul)">Volver a mi visita</a></p>') + '</div>' + contacto();
-  if (!D.elegir) document.getElementById('volver').onclick = function (e) {
+    '</p>' + (r && r.respaldo ? '<p class="muted">Enviamos un respaldo a <b>' + esc(r.respaldo) + '</b>. Si no lo recibe, revise la carpeta de correo no deseado.</p>' : '') + '<p class="muted">Caso ' + esc(D.caso) + '</p>' + (tipo !== 'COMENTARIO' ? '<p class="muted">' + (tipo === 'CAMBIO' ? 'Si necesita modificar su solicitud, comuníquese con nosotros.' : 'Puede cambiar la fecha desde este mismo enlace hasta 48 horas antes de la visita, con un máximo de 2 cambios por caso.') + '</p>' : '<p><a href="#" id="volver" style="color:var(--azul)">Volver a mi visita</a></p>') + '</div>' + contacto();
+  if (tipo === 'COMENTARIO') document.getElementById('volver').onclick = function (e) {
     e.preventDefault();
     D.respuestaPrevia = { estado: { CONFIRMA: 'Confirmada por cliente', CAMBIO: 'Pide cambio de fecha', COMENTARIO: 'Con comentario' }[tipo], fecha: 'recién' };
     render(); window.scrollTo(0, 0);
