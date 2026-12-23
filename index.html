@@ -118,7 +118,7 @@ function render() {
         (D.tipo ? '<div>Trabajo</div><div>' + esc(D.tipo) + '</div>' : '') +
         (D.direccion || D.comuna ? '<div>Dirección</div><div>' + esc([D.direccion, D.comuna].filter(Boolean).join(', ')) + '</div>' : '') +
         '<div>Caso</div><div>' + esc(D.caso) + '</div>' +
-      '</div>' +
+      '</div>' + avisoAuto() +
       '<div class="muted" style="margin-top:10px">El horario es una ventana de llegada: el equipo técnico llega dentro de ese rango.</div>' +
       (D.porValidar ? '<div class="aviso">Recibimos su solicitud. Le avisaremos cuando la visita quede confirmada.</div>' : previa) +
     '</div>' +
@@ -132,6 +132,7 @@ function render() {
     '<div class="panel" id="p1">' +
       '<div class="lbl">Para realizar la visita, confirme lo siguiente:</div>' +
       '<label class="chk"><input type="checkbox" name="ck" value="Adulto en el domicilio" data-req="1"> Habrá un adulto (mayor de 18 años) en el domicilio durante la visita</label>' +
+      (D.auto ? '<label class="chk"><input type="checkbox" name="ck" id="au1" value="Vehículo eléctrico en el domicilio"> El vehículo eléctrico estará en el domicilio durante la visita, para realizar las pruebas de carga</label>' : '') +
       '<label class="chk"><input type="checkbox" name="ck" value="Acceso a techo, tablero e inversor"> Habrá acceso libre al techo o paneles, al tablero eléctrico y al inversor o cargador</label>' +
       '<label class="chk"><input type="checkbox" name="ck" value="Mascotas aseguradas"> Las mascotas estarán aseguradas (si aplica)</label>' +
       '<label class="chk"><input type="checkbox" name="ck" value="Estacionamiento disponible"> Hay estacionamiento o acceso cercano para la camioneta</label>' +
@@ -171,6 +172,7 @@ function render() {
   document.getElementById('s1').onclick = function () {
     const req = document.querySelector('input[data-req]');
     if (!req.checked) return error('e1', 'Necesitamos que un adulto reciba al equipo técnico.');
+    if (D.auto && !document.getElementById('au1').checked) return error('e1', AUTO);
     const ck = Array.from(document.querySelectorAll('input[name=ck]:checked')).map(function (x) { return x.value; });
     enviar('s1', 'e1', { tipo: 'CONFIRMA', checklist: ck, comentario: val('c1') });
   };
@@ -185,13 +187,17 @@ function render() {
   };
 }
 
+const AUTO = 'Para realizar las pruebas de carga, el vehículo eléctrico debe estar en el domicilio. Si ese día no estará, elija otra fecha.';
+/** Visitas de cargador: sin el vehículo no se pueden hacer las pruebas. */
+function avisoAuto() { return D.auto ? '<div class="aviso">🚗 <b>Importante:</b> el vehículo eléctrico debe estar en el domicilio durante la visita, para realizar las pruebas de carga.</div>' : ''; }
+
 /** El link ya se usó: solo muestra lo registrado. */
 function cerrada() {
   const e = D.respuestaPrevia.estado, cambio = e === 'Pide cambio de fecha', ok = e === 'Confirmada por cliente';
   app.innerHTML = '<div class="card"><div class="muted">Estimado(a) ' + esc(D.nombre) + ':</div><h1>' + (ok ? 'Su visita está confirmada' : cambio ? 'Recibimos su solicitud de fecha' : 'Fecha solicitada') + '</h1><div class="det">' +
     (cambio ? '' : '<div>Fecha</div><div><b>' + esc(D.fechaLarga) + '</b></div><div>Horario</div><div><b>' + esc(D.bloque) + '</b></div>') +
     (D.tipo ? '<div>Trabajo</div><div>' + esc(D.tipo) + '</div>' : '') + '<div>Dirección</div><div>' + esc([D.direccion, D.comuna].filter(Boolean).join(', ')) + '</div><div>Caso</div><div>' + esc(D.caso) + '</div></div>' +
-    '<div class="aviso' + (ok ? ' ok' : '') + '">' + (ok ? 'Le esperamos en la fecha y horario indicados.' : cambio ? 'Planificación revisará la disponibilidad y se comunicará con usted.' : 'Le avisaremos cuando la visita quede confirmada.') + '</div>' +
+    '<div class="aviso' + (ok ? ' ok' : '') + '">' + (ok ? 'Le esperamos en la fecha y horario indicados.' + (D.auto ? ' Recuerde que el vehículo eléctrico debe estar en el domicilio.' : '') : cambio ? 'Planificación revisará la disponibilidad y se comunicará con usted.' : 'Le avisaremos cuando la visita quede confirmada.') + '</div>' +
     '<div class="muted" style="margin-top:10px">Respuesta registrada el ' + esc(D.respuestaPrevia.fecha) + '. ' + (D.cambio && D.cambio.puede ? '' : 'Este enlace ya fue utilizado; si necesita modificar su respuesta, comuníquese con nosotros indicando su número de caso.') + '</div></div>' + tarjetaCambio() + contacto();
   const b = document.getElementById('cambiar'); if (b) b.onclick = cambiar;
 }
@@ -210,11 +216,11 @@ function elegir(previa) {
   app.innerHTML = '<div class="card"><div class="muted">Estimado(a) ' + esc(D.nombre) + ':</div><h1>' + (D.cambio ? 'Cambie la fecha de su visita' : 'Agende su visita técnica') + '</h1><div class="det">' +
     (D.cambio ? '<div>Fecha actual</div><div><b>' + esc(D.fechaLarga) + '</b>, ' + esc(D.bloque) + '</div>' : '') +
     (D.tipo ? '<div>Trabajo</div><div>' + esc(D.tipo) + '</div>' : '') +
-    '<div>Dirección</div><div>' + esc([D.direccion, D.comuna].filter(Boolean).join(', ')) + '</div><div>Caso</div><div>' + esc(D.caso) + '</div></div>' + previa + (D.cambio ? '<div class="aviso">' + quedan() + ' Su fecha actual se mantiene hasta que envíe el cambio.</div>' : '') + '</div>' +
+    '<div>Dirección</div><div>' + esc([D.direccion, D.comuna].filter(Boolean).join(', ')) + '</div><div>Caso</div><div>' + esc(D.caso) + '</div></div>' + avisoAuto() + previa + (D.cambio ? '<div class="aviso">' + quedan() + ' Su fecha actual se mantiene hasta que envíe el cambio.</div>' : '') + '</div>' +
     '<div class="card">' + (D.calendario ? '<b>Seleccione un día disponible</b><div class="muted">Presione uno de los días en verde y luego elija la jornada.</div>' : '<b>Seleccione la fecha que más le acomode</b>') + '<div class="acciones">' +
     (D.calendario ? '<div id="cal" class="muted">Buscando fechas disponibles…</div>' : '') + D.opciones.map(function (o) { return '<button class="btn" data-o="' + esc(o.v) + '"><span class="ic c1">📅</span><span><b>' + esc(o.fecha) + '</b><small>' + esc(o.bloque) + '</small></span></button>'; }).join('') +
     '<button class="btn" data-o="NO"><span class="ic c3">💬</span><span><b>Ninguna fecha me acomoda</b><small>' + (D.soloManana ? 'Solicite otra fecha' : 'Solicite otra fecha, en la mañana o en la tarde') + '</small></span></button></div>' +
-    '<div id="pn" style="display:none">' + ventanas() + fechas() + '</div><div id="pe" style="display:none"><label class="chk" style="margin-top:12px"><input type="checkbox" id="ad"> Habrá un adulto (mayor de 18 años) en el domicilio durante la visita</label></div>' +
+    '<div id="pn" style="display:none">' + ventanas() + fechas() + '</div><div id="pe" style="display:none"><label class="chk" style="margin-top:12px"><input type="checkbox" id="ad"> Habrá un adulto (mayor de 18 años) en el domicilio durante la visita</label>' + (D.auto ? '<label class="chk"><input type="checkbox" id="au2"> El vehículo eléctrico estará en el domicilio durante la visita, para realizar las pruebas de carga</label>' : '') + '</div>' +
     '<span class="lbl" id="le">Indicaciones para el equipo (opcional)</span><textarea id="ce" maxlength="1000"></textarea>' +
     correo() + '<button class="enviar" id="se">Enviar</button><div class="err" id="ee"></div></div>' + contacto();
   document.querySelectorAll('[data-o]').forEach(function (b) {
@@ -239,7 +245,8 @@ function elegir(previa) {
     if (!sel) return error('ee', D.calendario ? 'Seleccione un día y una jornada.' : 'Seleccione una de las opciones.');
     if (sel === 'NO') { const p = pedido('ee'); return p && enviar('se', 'ee', { tipo: 'CAMBIO', preferencia: p, comentario: c }); }
     if (!document.getElementById('ad').checked) return error('ee', 'Necesitamos que un adulto reciba al equipo técnico.');
-    enviar('se', 'ee', { tipo: 'ELIGE', opcion: sel, checklist: ['Adulto en el domicilio'], comentario: c });
+    if (D.auto && !document.getElementById('au2').checked) return error('ee', AUTO);
+    enviar('se', 'ee', { tipo: 'ELIGE', opcion: sel, checklist: ['Adulto en el domicilio'].concat(D.auto ? ['Vehículo eléctrico en el domicilio'] : []), comentario: c });
   };
 }
 
